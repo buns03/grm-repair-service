@@ -1,0 +1,13 @@
+{
+  "name": "grm-repair",
+  "private": true,
+  "version": "1.0.0",
+  "engines": { "node": "22.x" },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.6",
+    "express": "^5.2.1",
+    "firebase-admin": "^13.10.0"
+  }
+}

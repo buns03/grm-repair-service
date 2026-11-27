@@ -1,0 +1,9 @@
+node_modules
+.env
+.env.*
+serviceAccountKey.json
+server/.env
+server/serviceAccountKey.json
+client/.env
+dist
+.vercel
