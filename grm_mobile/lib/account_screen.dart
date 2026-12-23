@@ -5,6 +5,7 @@ import 'auth_state.dart';
 import 'theme.dart';
 import 'util.dart';
 import 'widgets.dart';
+import 'sound_settings.dart';
 
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
@@ -111,6 +112,8 @@ class _AccountScreenState extends State<AccountScreen> {
             ),
           ]),
         ),
+        const SizedBox(height: 16),
+        const SoundSettingsPanel(),
       ],
     );
   }

@@ -190,7 +190,7 @@ class _RepairsScreenState extends State<RepairsScreen> {
                             Container(
                               width: 64,
                               height: 64,
-                              decoration: BoxDecoration(color: kBlueSoft, borderRadius: BorderRadius.circular(20)),
+                              decoration: BoxDecoration(color: kBlueSoft, borderRadius: BorderRadius.circular(12)),
                               child: const Icon(Icons.inbox_outlined, color: kBlue, size: 30),
                             ),
                             const SizedBox(height: 14),
@@ -230,15 +230,15 @@ class RepairCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: kLine.withOpacity(0.7)),
         boxShadow: softShadow,
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         child: InkWell(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(12),
           onTap: () => Navigator.push(
               context, MaterialPageRoute(builder: (_) => RepairDetailScreen(repairId: r.id))),
           child: Padding(

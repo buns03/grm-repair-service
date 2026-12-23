@@ -1,8 +1,8 @@
 import { PERIODS } from "../utils/analytics";
 
-export const BLUE = "#C9A227"; // now GOLD. Name kept so Dashboard.jsx still works
-export const OK_COLOR = "#12a36b"; // green
-export const BAD_COLOR = "#dc2626"; // red (failed)
+export const BLUE = "var(--accent)";
+export const OK_COLOR = "var(--green)";
+export const BAD_COLOR = "var(--red)";
 const GRID = "#ece6d8";
 const MUTE = "#7a6f5d";
 

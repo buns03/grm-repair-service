@@ -17,27 +17,40 @@ class _DashboardScreenState extends State<DashboardScreen> {
   DateTime? _date; // null = use the period tabs
 
   Widget _stat(String label, String value, String help, IconData icon, Color color, double w) {
-    return SizedBox(
+    return Container(
       width: w,
-      child: Panel(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(color: color.withOpacity(0.12), borderRadius: BorderRadius.circular(12)),
-            child: Icon(icon, color: color, size: 22),
-          ),
-          const SizedBox(height: 12),
-          Text(value,
-              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: kInk, height: 1.05)),
-          const SizedBox(height: 4),
-          Text(label, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: kInk)),
-          Text(help, style: const TextStyle(color: kMuted, fontSize: 11.5)),
-        ]),
-      ),
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+          color: kSurface2,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: kLine)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Padding(
+          padding: const EdgeInsets.all(8),
+          child: Row(children: [
+            Icon(icon, size: 16, color: color),
+            const SizedBox(width: 6),
+            Expanded(
+                child: Text(label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600))),
+          ]),
+        ),
+        Panel(
+          padding: const EdgeInsets.all(10),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(value,
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: kInk)),
+            Text(help,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: kMuted, fontSize: 11.5)),
+          ]),
+        ),
+      ]),
     );
   }
-
   Widget _card(String title, String sub, Widget body, {Widget? legend, String? note}) => Padding(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
         child: Panel(

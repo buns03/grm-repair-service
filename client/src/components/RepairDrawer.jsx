@@ -283,18 +283,19 @@ export default function RepairDrawer({ repair, onClose }) {
     }
   }
 
-    const viewed = reactView ? comments.find((x) => x.id === reactView) : null;
-  const viewList = viewed && !viewed.unsent
-    ? Object.entries(viewed.reactions || {})
-        .map(([uid, type]) => ({
-          uid,
-          type,
-          me: uid === profile.id,
-          name: uid === profile.id ? "You" : names[uid] || "Someone",
-          emoji: REACTIONS.find((r) => r.key === type)?.emoji || "",
-        }))
-        .sort((a, b) => Number(b.me) - Number(a.me))
-    : [];
+  const viewed = reactView ? comments.find((x) => x.id === reactView) : null;
+  const viewList =
+    viewed && !viewed.unsent
+      ? Object.entries(viewed.reactions || {})
+          .map(([uid, type]) => ({
+            uid,
+            type,
+            me: uid === profile.id,
+            name: uid === profile.id ? "You" : names[uid] || "Someone",
+            emoji: REACTIONS.find((r) => r.key === type)?.emoji || "",
+          }))
+          .sort((a, b) => Number(b.me) - Number(a.me))
+      : [];
 
   const st = STATUS[repair.status];
 
@@ -602,7 +603,7 @@ export default function RepairDrawer({ repair, onClose }) {
               </div>
             )}
             {imgError && (
-              <span className="small" style={{ color: "#b00020" }}>
+              <span className="small" style={{ color: "var(--red-text)" }}>
                 {imgError}
               </span>
             )}
@@ -664,13 +665,21 @@ export default function RepairDrawer({ repair, onClose }) {
           </>
         )}
 
-                {viewList.length > 0 && (
+        {viewList.length > 0 && (
           <>
-            <div className="react-sheet-shield" onClick={() => setReactView(null)} />
+            <div
+              className="react-sheet-shield"
+              onClick={() => setReactView(null)}
+            />
             <div className="react-sheet">
               <div className="react-sheet-head">
                 <strong>Reactions</strong>
-                <button type="button" className="icon-btn dark" onClick={() => setReactView(null)} aria-label="Close">
+                <button
+                  type="button"
+                  className="icon-btn dark"
+                  onClick={() => setReactView(null)}
+                  aria-label="Close"
+                >
                   <X size={18} />
                 </button>
               </div>

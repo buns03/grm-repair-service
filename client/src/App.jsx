@@ -10,6 +10,8 @@ import Leaderboard from "./pages/Leaderboard";
 import Team from "./pages/Team";
 import Support from "./pages/Support";
 import ToVerify from "./pages/ToVerify";
+import Appearance from "./pages/Appearance";
+import { ThemeProvider } from "./context/ThemeContext";
 
 function Protected({ children }) {
   const { user, profile, loading, logout } = useAuth();
@@ -20,7 +22,9 @@ function Protected({ children }) {
     return (
       <div className="splash">
         <p>Your account has no profile yet. Please contact an admin.</p>
-        <button className="btn" onClick={logout}>Sign out</button>
+        <button className="btn" onClick={logout}>
+          Sign out
+        </button>
       </div>
     );
   return children;
@@ -33,11 +37,16 @@ function AdminOnly({ children }) {
 
 function StaffOnly({ children }) {
   const { profile } = useAuth();
-  return profile?.role !== "technician" ? children : <Navigate to="/" replace />;
+  return profile?.role !== "technician" ? (
+    children
+  ) : (
+    <Navigate to="/" replace />
+  );
 }
 
 export default function App() {
   return (
+    <ThemeProvider>
     <DialogProvider>
       <AuthProvider>
         <BrowserRouter>
@@ -54,9 +63,17 @@ export default function App() {
             >
               <Route index element={<Repairs />} />
               <Route path="dashboard" element={<Dashboard />} />
-              <Route path="to-verify" element={<StaffOnly><ToVerify /></StaffOnly>} />
+              <Route
+                path="to-verify"
+                element={
+                  <StaffOnly>
+                    <ToVerify />
+                  </StaffOnly>
+                }
+              />
               <Route path="leaderboard" element={<Leaderboard />} />
               <Route path="account" element={<Account />} />
+              <Route path="appearance" element={<Appearance />} />
               <Route
                 path="team"
                 element={
@@ -71,5 +88,6 @@ export default function App() {
         </BrowserRouter>
       </AuthProvider>
     </DialogProvider>
+    </ThemeProvider>
   );
 }

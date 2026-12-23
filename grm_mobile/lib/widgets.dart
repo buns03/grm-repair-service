@@ -3,18 +3,17 @@ import 'theme.dart';
 import 'util.dart';
 
 class Logo extends StatelessWidget {
-  final double size;
+  final double size; // height of the logo
   const Logo({super.key, this.size = 40});
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(size * 0.22),
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxWidth: size * 4),
       child: Image.asset(
         'assets/grm-logo.png',
-        width: size,
         height: size,
-        fit: BoxFit.cover,
+        fit: BoxFit.contain, // never crops
         errorBuilder: (_, __, ___) => Container(
           width: size,
           height: size,
@@ -41,8 +40,8 @@ class Panel extends StatelessWidget {
         padding: padding,
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: border ?? kLine.withOpacity(0.7)),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: border ?? kLine),
           boxShadow: softShadow,
         ),
         child: child,
@@ -60,22 +59,24 @@ class PillChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
         return Material(
-      color: selected ? kNavy : Colors.white,
-      shape: StadiumBorder(side: BorderSide(color: selected ? kNavy : kLine)),
+      color: selected ? kGold : Colors.white,
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+          side: BorderSide(color: selected ? kGold : kLine)),
       child: InkWell(
-        customBorder: const StadiumBorder(),
+        borderRadius: BorderRadius.circular(8),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Text(label,
                 style: TextStyle(
-                    color: selected ? Colors.white : kInk, fontWeight: FontWeight.w700, fontSize: 13)),
+                    color: selected ? kNavy : kInk, fontWeight: FontWeight.w700, fontSize: 13)),
             if (count != null) ...[
               const SizedBox(width: 8),
               Text('$count',
                   style: TextStyle(
-                      color: selected ? kGold : kBronze, fontWeight: FontWeight.w800, fontSize: 13)),
+                      color: selected ? kNavy : kBronze, fontWeight: FontWeight.w800, fontSize: 13)),
             ],
           ]),
         ),

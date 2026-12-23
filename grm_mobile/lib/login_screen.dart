@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'auth_state.dart';
+import 'support_chat_screen.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -113,6 +114,14 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ]),
+                  ),
+                  const SizedBox(height: 16),
+                  TextButton.icon(
+                    style: TextButton.styleFrom(foregroundColor: const Color(0xFFCFC4AD)),
+                    onPressed: () => Navigator.push(
+                        context, MaterialPageRoute(builder: (_) => const SupportChatScreen())),
+                    icon: const Icon(Icons.chat_bubble_outline, size: 18),
+                    label: const Text('Customer support chat'),
                   ),
                 ]),
               ),
